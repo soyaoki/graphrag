@@ -1,0 +1,16 @@
+{% for item in dataset %}
+<div class="bg-white p-3 rounded shadow-sm border text-sm flex justify-between group items-center">
+    <span class="text-gray-800">{{ item.question }}</span>
+    <button
+        class="text-gray-400 hover:text-red-500 hover:bg-red-50 p-1 rounded transition-all opacity-0 group-hover:opacity-100"
+        hx-post="/api/eval/delete" hx-vals='{"id": "{{ item.id }}"}' hx-target="#questions-list" hx-swap="innerHTML">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+    </button>
+</div>
+{% else %}
+<div class="text-center text-gray-400 py-4 text-xs italic">
+    質問がまだありません
+</div>
+{% endfor %}

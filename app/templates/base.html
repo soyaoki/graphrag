@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GraphRAG Demo</title>
+    <script src="https://unpkg.com/htmx.org@1.9.10"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script type="text/javascript" src="https://unpkg.com/vis-network/standalone/umd/vis-network.min.js"></script>
+</head>
+
+<body class="bg-gray-50 text-gray-900 font-sans">
+    <nav class="bg-indigo-600 text-white shadow-lg sticky top-0 z-50">
+        <div class="container mx-auto px-6 flex justify-between items-center h-16">
+            <h1 class="text-xl font-bold font-mono tracking-tighter cursor-pointer flex items-center gap-2"
+                onclick="location.href='/'">
+                <span>GraphRAG</span>
+            </h1>
+            <div class="space-x-1 flex">
+                <button
+                    class="hover:bg-indigo-700 hover:text-white px-3 py-2 rounded-md text-sm font-medium transition-colors"
+                    hx-get="/ingest" hx-target="#content" hx-push-url="true">
+                    データ登録
+                </button>
+                <button
+                    class="hover:bg-indigo-700 hover:text-white px-3 py-2 rounded-md text-sm font-medium transition-colors"
+                    hx-get="/search" hx-target="#content" hx-push-url="true">
+                    検索
+                </button>
+                <button
+                    class="hover:bg-indigo-700 hover:text-white px-3 py-2 rounded-md text-sm font-medium transition-colors"
+                    hx-get="/chat" hx-target="#content" hx-push-url="true">
+                    チャット
+                </button>
+                <button
+                    class="hover:bg-indigo-700 hover:text-white px-3 py-2 rounded-md text-sm font-medium transition-colors"
+                    hx-get="/graph" hx-target="#content" hx-push-url="true">
+                    グラフ
+                </button>
+                <button
+                    class="hover:bg-indigo-700 hover:text-white px-3 py-2 rounded-md text-sm font-medium transition-colors"
+                    hx-get="/eval" hx-target="#content" hx-push-url="true">
+                    評価
+                </button>
+            </div>
+        </div>
+    </nav>
+    <div class="container mx-auto px-6 py-8">
+        <main id="content" class="min-h-[75vh]">
+            {% block content %}{% endblock %}
+        </main>
+
+        <footer class="mt-12 text-center text-gray-400 text-sm py-4 border-t">
+            <p>Built with FastAPI, htmx, & Neo4j</p>
+        </footer>
+    </div>
+</body>
+
+</html>

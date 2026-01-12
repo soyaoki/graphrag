@@ -1,0 +1,19 @@
+<div class="bg-white p-6 rounded-lg shadow-md max-w-2xl mx-auto">
+    <h2 class="text-xl font-semibold mb-4 text-indigo-700">データ登録 (Ingest)</h2>
+    <form hx-post="/ingest" hx-target="#ingest-result" hx-swap="innerHTML" hx-disabled-elt="find button">
+        <div class="mb-4">
+            <label class="block text-gray-700 text-sm font-bold mb-2" for="text">
+                テキスト内容
+            </label>
+            <textarea id="text" name="text" rows="6"
+                class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
+                placeholder="登録したいテキストを入力してください..."></textarea>
+        </div>
+        <button
+            class="bg-indigo-500 hover:bg-indigo-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline disabled:opacity-50 disabled:cursor-not-allowed"
+            type="submit">
+            登録
+        </button>
+    </form>
+    <div id="ingest-result" class="mt-4"></div>
+</div>

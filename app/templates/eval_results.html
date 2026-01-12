@@ -1,0 +1,30 @@
+<div class="space-y-6">
+    {% for res in results %}
+    <div class="bg-white border rounded-lg shadow-sm overflow-hidden">
+        <div class="bg-gray-100 px-4 py-2 border-b font-bold text-gray-700">
+            Q: {{ res.question }}
+        </div>
+        <div class="p-4 space-y-4">
+            <div>
+                <span class="text-xs font-semibold text-rose-600 uppercase tracking-wide">Generated Answer</span>
+                <div class="mt-1 text-gray-800 bg-rose-50 p-3 rounded text-sm leading-relaxed">
+                    {{ res.answer | replace('\n', '<br>') | safe }}
+                </div>
+            </div>
+
+            <div>
+                <span class="text-xs font-semibold text-blue-600 uppercase tracking-wide">Retrieved Context (Top
+                    3)</span>
+                <ul class="mt-1 space-y-1">
+                    {% for ctx in res.context[:3] %}
+                    <li class="text-xs text-gray-600 bg-gray-50 p-2 rounded border border-gray-100">
+                        <span class="font-bold text-gray-500">Source: {{ ctx.source }}</span><br>
+                        {{ ctx.content[:100] }}...
+                    </li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>

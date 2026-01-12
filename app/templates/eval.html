@@ -1,0 +1,56 @@
+<div class="bg-white p-6 rounded-lg shadow-md h-full flex flex-col space-y-6">
+
+    <!-- Header -->
+    <div class="flex justify-between items-center border-b pb-4">
+        <h2 class="text-xl font-semibold text-rose-700">RAG 精度評価 (Evaluation)</h2>
+        <button hx-post="/api/eval/run" hx-target="#eval-results" hx-indicator="#loading-indicator"
+            hx-disabled-elt="this"
+            class="bg-rose-600 hover:bg-rose-800 text-white font-bold py-2 px-4 rounded shadow transition-colors flex items-center disabled:opacity-50 disabled:cursor-not-allowed">
+            <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z">
+                </path>
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+            評価を実行
+        </button>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 flex-grow">
+
+        <!-- Left: Dataset Manager -->
+        <div class="md:col-span-1 bg-gray-50 p-4 rounded border">
+            <h3 class="font-bold text-gray-700 mb-2">評価データセット</h3>
+            <p class="text-xs text-gray-500 mb-4">評価に使用する質問リストを管理します</p>
+
+            <form hx-post="/api/eval/add" hx-target="#questions-list" hx-swap="innerHTML" class="mb-4 flex"
+                hx-on::after-request="this.reset()">
+                <input type="text" name="question" required
+                    class="flex-grow shadow appearance-none border rounded-l py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
+                    placeholder="新しい質問...">
+                <button type="submit"
+                    class="bg-gray-200 hover:bg-gray-300 text-gray-700 font-bold py-2 px-3 rounded-r border border-l-0 border-gray-300">
+                    +
+                </button>
+            </form>
+
+            <div id="questions-list" class="space-y-2 overflow-y-auto max-h-[500px]">
+                {% include "eval_list.html" %}
+            </div>
+        </div>
+
+        <!-- Right: Results -->
+        <div class="md:col-span-2 flex flex-col">
+            <h3 class="font-bold text-gray-700 mb-2">評価結果</h3>
+
+            <div id="loading-indicator" class="htmx-indicator flex justify-center py-10">
+                <div class="animate-spin rounded-full h-8 w-8 border-b-2 border-rose-600"></div>
+            </div>
+
+            <div id="eval-results" class="flex-grow overflow-auto bg-gray-50 rounded border p-4">
+                <p class="text-gray-400 text-center mt-10">「評価を実行」ボタンを押すと結果がここに表示されます。</p>
+            </div>
+        </div>
+    </div>
+</div>
